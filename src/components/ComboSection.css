@@ -1,0 +1,496 @@
+.combo-section {
+  background-color: #f5e6d3;
+  padding: 60px 0;
+  position: relative;
+}
+
+.combo-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.combo-title {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.combo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.combo-card {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  background: white;
+}
+
+.combo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.combo-image {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  background-color: #f5f5f5;
+  position: relative;
+}
+
+.combo-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.combo-card:hover .combo-image img {
+  transform: scale(1.05);
+}
+
+/* Combo Wishlist Button */
+.combo-wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: #ccc;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.combo-wishlist-btn:hover,
+.combo-wishlist-btn.active {
+  color: #FFD700;
+  transform: scale(1.1);
+}
+
+/* Combo Offer Badge */
+.combo-offer-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: #8b2131;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Quick View Overlay */
+.combo-image .quick-view-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 10px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.combo-image:hover .quick-view-overlay {
+  opacity: 1;
+}
+
+/* Combo Info Section */
+.combo-info {
+  padding: 15px;
+}
+
+.combo-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.combo-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.combo-price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #FF6B35;
+}
+
+.combo-original-price {
+  font-size: 0.9rem;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.combo-discount {
+  font-size: 0.75rem;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.combo-add-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease;
+}
+
+.combo-add-btn:hover {
+  background: #333;
+}
+
+/* Popup Offer Badge */
+.popup-offer-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: #8b2131;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.combo-section .view-all-btn {
+  display: block;
+  margin: 40px auto 0;
+  background-color: #8b2131;
+  color: #ffffff;
+  border: none;
+  padding: 14px 40px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.combo-section .view-all-btn:hover {
+  background-color: #6d1a27;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(139, 33, 49, 0.3);
+}
+
+/* Product Popup Styles */
+.combo-section .product-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.combo-section .product-popup {
+  background: white;
+  border-radius: 10px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.combo-section .popup-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #666;
+  z-index: 10;
+}
+
+.combo-section .popup-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.combo-section .popup-image {
+  position: relative;
+  background: #f5f5f5;
+}
+
+.combo-section .popup-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.combo-section .popup-details {
+  padding: 30px;
+}
+
+.combo-section .popup-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+
+.combo-section .popup-reviews {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.combo-section .stars {
+  color: #FFD700;
+}
+
+.combo-section .review-count {
+  color: #666;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.combo-section .popup-price-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.combo-section .popup-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #FF6B35;
+}
+
+.combo-section .popup-original-price {
+  font-size: 1rem;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.combo-section .popup-discount {
+  font-size: 0.8rem;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.combo-section .tax-info {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+
+.combo-section .size-chart-link {
+  color: #1a1a1a;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.combo-section .section-label {
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+}
+
+.combo-section .selected-value {
+  font-weight: 600;
+}
+
+.combo-section .size-section,
+.combo-section .color-section,
+.combo-section .quantity-section {
+  margin-bottom: 20px;
+}
+
+.combo-section .size-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.combo-section .size-btn {
+  width: 45px;
+  height: 45px;
+  border: 2px solid #ddd;
+  background: white;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.combo-section .size-btn:hover,
+.combo-section .size-btn.selected {
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+  color: white;
+}
+
+.combo-section .color-options {
+  display: flex;
+  gap: 10px;
+}
+
+.combo-section .color-btn {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.combo-section .color-btn:hover,
+.combo-section .color-btn.selected {
+  border-color: #1a1a1a;
+  transform: scale(1.1);
+}
+
+.combo-section .quantity-controls {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  width: fit-content;
+}
+
+.combo-section .qty-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.combo-section .qty-value {
+  width: 50px;
+  text-align: center;
+  font-weight: 500;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.combo-section .popup-add-btn {
+  width: 100%;
+  padding: 15px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.combo-section .popup-wishlist-btn {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  color: #1a1a1a;
+  border: 2px solid #ddd;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.combo-section .popup-wishlist-btn:hover,
+.combo-section .popup-wishlist-btn.active {
+  border-color: #FFD700;
+  color: #FFD700;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .combo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .combo-section {
+    padding: 40px 0;
+  }
+
+  .combo-container {
+    padding: 0 20px;
+  }
+
+  .combo-title {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+  }
+
+  .combo-section .popup-content {
+    grid-template-columns: 1fr;
+  }
+
+  .combo-section .popup-image {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .combo-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .combo-title {
+    font-size: 1.2rem;
+  }
+
+  .combo-add-btn {
+    padding: 10px;
+    font-size: 0.75rem;
+  }
+}
